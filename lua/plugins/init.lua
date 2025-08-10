@@ -1,17 +1,30 @@
 return {
   {
-    "Shatur/neovim-ayu",
-    lazy = false,
-    priority = 1000,
+    "vague2k/vague.nvim",
+    lazy = false, -- make sure we load this during startup if it is your main colorscheme
+    priority = 1000, -- make sure to load this before all the other plugins
     config = function()
-      require("ayu").setup({
-        overrides = {
-          Comment = { italic = false },
-        },
-        mirage = false,
-      })
+      -- NOTE: you do not need to call setup if you don't want to.
+      require("vague").setup {
+        -- optional configuration here
+      }
+      vim.cmd "colorscheme vague"
     end,
   },
+
+  -- {
+  --   "Shatur/neovim-ayu",
+  --   lazy = false,
+  --   priority = 1000,
+  --   config = function()
+  --     require("ayu").setup {
+  --       overrides = {
+  --         Comment = { italic = false },
+  --       },
+  --       mirage = false,
+  --     }
+  --   end,
+  -- },
   {
     "folke/trouble.nvim",
     dependencies = {
@@ -111,10 +124,10 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     lazy = false,
   },
-  {
-    "benomahony/oil-git.nvim",
-    dependencies = { "stevearc/oil.nvim" },
-  },
+  -- {
+  --   "benomahony/oil-git.nvim",
+  --   dependencies = { "stevearc/oil.nvim" },
+  -- },
 
   {
     "JezerM/oil-lsp-diagnostics.nvim",

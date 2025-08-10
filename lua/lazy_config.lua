@@ -1,3 +1,3 @@
 return {
-  install = { colorscheme = { "ayu" } },
+  -- install = { colorscheme = { "ayu" } },
 }
