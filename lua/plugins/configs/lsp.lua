@@ -1,7 +1,5 @@
-local lspconfig = require "lspconfig"
-
 -- Lua LSP
-lspconfig.lua_ls.setup {
+vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
       diagnostics = {
@@ -16,22 +14,25 @@ lspconfig.lua_ls.setup {
       },
     },
   },
-}
+})
 
 -- TypeScript
-lspconfig.ts_ls.setup {}
+vim.lsp.config("ts_ls", {})
 
 -- Ruby LSP (no rubocop or formatting)
-lspconfig.ruby_lsp.setup {
-  init_options = {
-    enabledFeatures = {
-      documentFormatting = false,
-      diagnostics = false,
-    },
-  },
-}
+-- vim.lsp.config("ruby_lsp", {
+--   init_options = {
+--     enabledFeatures = {
+--       documentFormatting = false,
+--       diagnostics = false,
+--     },
+--   },
+-- })
 
 -- Uncomment if needed:
--- lspconfig.gopls.setup {}
--- lspconfig.pyright.setup {}
--- lspconfig.rust_analyzer.setup {}
+-- vim.lsp.config("gopls", {})
+-- vim.lsp.config("pyright", {})
+-- vim.lsp.config("rust_analyzer", {})
+
+-- Enable configured LSP servers
+vim.lsp.enable({ "lua_ls", "ts_ls" })

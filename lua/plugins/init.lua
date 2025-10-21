@@ -6,15 +6,17 @@ return {
   { "nvim-tree/nvim-web-devicons", opts = {} },
 
   {
-    "nvim-tree/nvim-tree.lua",
-    version = "*",
-    lazy = false,
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
     dependencies = {
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
       "nvim-tree/nvim-web-devicons",
     },
     config = function()
       return require "plugins.configs.tree"
     end,
+    lazy = false
   },
 
   {
@@ -86,20 +88,76 @@ return {
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
-    cmd = {
-      "TroubleToggle",
-      "Trouble",
-    },
-    opts = {
-      use_diagnostic_signs = true,
-    },
+    cmd = "Trouble",
+    opts = {},
+    -- opts = {
+    --   auto_close = true,
+    --   auto_open = true,
+    --   focus = true,
+    --   follow = true,
+    --   indent_guides = true,
+    --   max_items = 200,
+    --   multiline = true,
+    --   pinned = false,
+    --   warn_no_results = false,
+    --   open_no_results = false,
+    -- },
     keys = {
       {
         "<leader>xx",
         "<cmd>Trouble diagnostics toggle<cr>",
-        desc = "Document Diagnostics (Trouble)",
+        desc = "Trouble: Workspace Diagnostics",
+      },
+      {
+        "<leader>xX",
+        "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+        desc = "Trouble: Buffer Diagnostics",
+      },
+      {
+        "<leader>xs",
+        "<cmd>Trouble symbols toggle focus=false<cr>",
+        desc = "Trouble: Document Symbols",
+      },
+      {
+        "<leader>xl",
+        "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+        desc = "Trouble: LSP References/Definitions",
+      },
+      {
+        "<leader>xL",
+        "<cmd>Trouble loclist toggle<cr>",
+        desc = "Trouble: Location List",
+      },
+      {
+        "<leader>xQ",
+        "<cmd>Trouble qflist toggle<cr>",
+        desc = "Trouble: Quickfix List",
+      },
+      {
+        "[t",
+        function()
+          require("trouble").prev({ skip_groups = true, jump = true })
+        end,
+        desc = "Trouble: Previous Item",
+      },
+      {
+        "]t",
+        function()
+          require("trouble").next({ skip_groups = true, jump = true })
+        end,
+        desc = "Trouble: Next Item",
       },
     },
+  },
+
+  {
+    "rachartier/tiny-inline-diagnostic.nvim",
+    event = "VeryLazy",
+    priority = 1000,
+    config = function()
+      require("tiny-inline-diagnostic").setup()
+      vim.diagnostic.config({ virtual_text = false })
+    end,
   },
 
   {

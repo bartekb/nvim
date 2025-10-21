@@ -64,7 +64,7 @@ map({ "n", "x" }, "<leader>*", "*N", { desc = "Search word under cursor" })
 map({ "i", "n" }, "<Esc>", "<cmd>noh<CR><Esc>", { desc = "Clear search highlight" })
 
 -- File Explorer
-map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle File Explorer" })
+map("n", "<leader>e", "<cmd>Neotree source=filesystem toggle=true reveal=true position=left<CR>", { desc = "Toggle File Explorer" })
 
 -- Quickfix
 map("n", "<leader>qo", "<cmd>copen<CR>", { desc = "Quickfix Open" })
